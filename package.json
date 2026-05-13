@@ -1,0 +1,28 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "dist": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4",
+    "concurrently": "^8",
+    "electron": "^30",
+    "electron-builder": "^24",
+    "vite": "^5",
+    "wait-on": "^7"
+  },
+  "build": {
+    "appId": "com.todo.app",
+    "productName": "待办清单",
+    "files": ["dist/**/*", "electron/**/*"],
+    "win": { "target": "nsis" }
+  }
+}
